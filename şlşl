@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sana Özel Bir Soru</title>
+    <link rel="stylesheet" href="style.css"> 
+</head>
+<body>
+    <div class="container">
+        <h1 id="main-question">Beni arayıp beni soracak mısın?</h1>
+
+        <div class="buttons">
+            <button id="yesButton">Evet, arayacağım soracağım</button>
+            <button id="noButton">Hayır bedo lütfen</button>
+        </div>
+
+        <div id="successMessage" style="display: none;">
+            <img id="successGif" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHp1bHl0a3RzaG15anJrbXp3OW1xN3F3Z3R4cnZydW9ic2ZpaDB5ayZlcD12aXN1YWxfc2VhcmNoJmN0PWc/Mh4mH0k52x55yFwFm2/giphy.gif" alt="Romantik Gif">
+            <h2>Evet, o zaman bekliyorum. Müsait olunca mesaj atsan bile seni bulurum.</h2>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+body {
+    background-color: #121212; /* Koyu Arka Plan */
+    color: #ffffff; /* Beyaz Yazı Rengi */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    text-align: center;
+}
+
+.container {
+    max-width: 90%;
+    padding: 30px;
+    border-radius: 15px;
+    background: rgba(30, 30, 30, 0.9); /* Hafif Şeffaf Kutu */
+    box-shadow: 0 0 20px rgba(255, 0, 0, 0.5); /* Kırmızı Işık Efekti */
+}
+
+h1 {
+    font-size: 2.5em;
+    color: #ff4d4d; /* Kırmızı Ton */
+    margin-bottom: 40px;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 50px;
+    position: relative; /* Düğmelerin konumunu ayarlamak için */
+}
+
+button {
+    padding: 15px 30px;
+    border: none;
+    border-radius: 5px;
+    font-size: 1.2em;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#yesButton {
+    background-color: #4CAF50; /* Yeşil */
+    color: white;
+}
+
+#yesButton:hover {
+    background-color: #45a049;
+    transform: scale(1.05);
+}
+
+#noButton {
+    background-color: #f44336; /* Kırmızı */
+    color: white;
+    /* Hayır butonu için özel stiller */
+    position: absolute; /* Mutlak konumlandırma */
+    left: 60%; /* Başlangıç pozisyonu */
+    transition: all 0.05s linear; /* Kaçma efektini yumuşatmak için */
+}
+
+#successMessage h2 {
+    color: #4CAF50;
+    font-size: 2em;
+    margin-top: 20px;
+}
+
+#successMessage img {
+    max-width: 100%;
+    border-radius: 10px;
+    margin-top: 20px;
+}
+document.addEventListener('DOMContentLoaded', () => {
+    const yesButton = document.getElementById('yesButton');
+    const noButton = document.getElementById('noButton');
+    const question = document.getElementById('main-question');
+    const buttonsDiv = document.querySelector('.buttons');
+    const successMessage = document.getElementById('successMessage');
+
+    // "Hayır" butonu kaçma fonksiyonu
+    noButton.addEventListener('mouseover', () => {
+        const containerWidth = buttonsDiv.offsetWidth;
+        const containerHeight = buttonsDiv.offsetHeight;
+        const buttonWidth = noButton.offsetWidth;
+        const buttonHeight = noButton.offsetHeight;
+
+        // Rastgele yeni bir X ve Y pozisyonu hesapla
+        const newX = Math.random() * (containerWidth - buttonWidth);
+        const newY = Math.random() * (containerHeight - buttonHeight);
+
+        noButton.style.position = 'absolute';
+        noButton.style.left = `${newX}px`;
+        noButton.style.top = `${newY}px`;
+    });
+
+    // "Evet" butonuna tıklama fonksiyonu
+    yesButton.addEventListener('click', () => {
+        // Tüm düğmeleri gizle
+        buttonsDiv.style.display = 'none';
+        question.style.display = 'none';
+
+        // Başarı mesajını göster
+        successMessage.style.display = 'block';
+
+        // Kısa not pop-up'ı
+        alert("Biliyorum, sözünü tutacaksın! Teşekkür ederim."); 
+    });
+});
+
+</html>
